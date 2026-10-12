@@ -88,3 +88,19 @@ Decisions that shape the system, with the reason for each. New decisions are add
 - **Why:**
   - Red flags are indicators for investigation, not findings (Transparency International 2014; Fazekas, Toth and King 2016).
   - A static site cannot back up promises of anonymity, so we should not make them.
+
+### AD-09: Public production site, previews per pull request
+
+- **Date:** 12 Oct 2026
+- **Supersedes:** the team-only review site gated by Cloudflare Access, which was planned but never deployed.
+- **Decision:**
+  - Production at `g2-tender-monitor.pages.dev` is public. It is the portfolio piece and the dissertation output lecturers open.
+  - Every pull request from a branch in this repository gets a preview deployment. The deploy workflow posts the preview URL on the PR.
+  - Work in progress is tested locally with `npm run dev`.
+- **Why:**
+  - Cloudflare Access needs a payment method on file, even on the Free plan.
+  - A public site needs no shared accounts or access lists to manage.
+- **Consequences:**
+  - Real supplier names appear next to risk scores for anyone with the link.
+  - Mitigations: the neutral wording from AD-08, the "scores are not findings" terms, a corrections address, no director names (AD-04), and `noindex` so search engines do not list companies next to scores.
+  - The Pages project is Direct Upload, because the build runs the Python scoring step. Previews therefore come from GitHub Actions rather than Cloudflare's Git integration.
