@@ -14,7 +14,7 @@ Every project document, where it lives, who owns it and its current state.
 | System Architecture and UML | Michael | Not started | [#27](https://github.com/Ronan-R-R/Group2-Public-Tender-Irregularity-Detector/issues/27) |
 | Database Design (ERD) | Michael | Not started; schema lands in [#7](https://github.com/Ronan-R-R/Group2-Public-Tender-Irregularity-Detector/issues/7) | [#27](https://github.com/Ronan-R-R/Group2-Public-Tender-Irregularity-Detector/issues/27) |
 | Test Plan and Traceability Matrix | Sebastian | Not started | [#21](https://github.com/Ronan-R-R/Group2-Public-Tender-Irregularity-Detector/issues/21) |
-| JSON Export Contract | Ronan | Not started | [#16](https://github.com/Ronan-R-R/Group2-Public-Tender-Irregularity-Detector/issues/16) |
+| JSON Export Contract | Ronan | Implemented in `src/detection/export.py` (layout documented in its docstring) | [#16](https://github.com/Ronan-R-R/Group2-Public-Tender-Irregularity-Detector/issues/16) |
 
 Create a missing page with the name in the first column. Then turn its row into a link and update the status.
 

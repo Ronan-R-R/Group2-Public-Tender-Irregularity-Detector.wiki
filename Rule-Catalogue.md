@@ -33,11 +33,11 @@ Scores are risk indicators for human review. They are not findings of wrongdoing
 | R4 | Director on 3+ companies winning from the same buyer in 12 months | High | Planned |
 | R5 | Director overlap between winner and losing bidders | Critical | Planned |
 | R6 | Director matches a PEP list (human review) | Critical | Planned |
-| R7 | Repeat winner: 5+ awards from the same buyer in 24 months | Medium | Planned |
-| R8 | Non-competitive award: one recorded bidder, or a single-source, deviation or limited procedure | Medium | Planned |
+| R7 | Repeat winner: 5+ awards from the same buyer in 24 months | Medium | Implemented |
+| R8 | Non-competitive award: one recorded bidder, or a single-source, deviation or limited procedure | Medium | Implemented |
 | R9 | Company industry does not match tender category | Medium | Implemented |
-| R10 | Award value more than 2 standard deviations above comparable awards | High | Planned |
-| R11 | Award value more than 2 standard deviations below comparable awards | Medium | Planned |
+| R10 | Award value more than 2 robust standard deviations above comparable awards | High | Implemented |
+| R11 | Award value more than 2 robust standard deviations below comparable awards | Medium | Implemented |
 | R12 | Award value is a multiple of R100 000 | Low | Implemented |
 
 ### R1 and R2: newly registered company
@@ -56,11 +56,21 @@ Scores are risk indicators for human review. They are not findings of wrongdoing
 - **Sources:** World Bank Group (2013) and Transparency International (2014), shell and dormant entities.
 - **Needs:** CIPC annual return history.
 
+### R7: repeat winner
+
+- **Condition:** the supplier won 5 or more distinct contracting processes from the same buyer, counting this award, in the 24 months up to this award's close date.
+- **Counting:** panel tenders with several award lines to the same supplier count once. Awards that closed after this one do not count.
+- **Sources:** Fazekas, Toth and King (2016), buyer-supplier concentration. Transparency International (2014), repeated awards to one supplier.
+- **Data trap:** eTenders gives 3,575 awards (37%) supplier id `0`, across unrelated companies. Counting them as one supplier produced 2,591 false fires. The loader keys those suppliers by normalised name instead, which brings R7 to 132 fires on the full feed.
+
 ### R8: non-competitive award (definition revised 12 Oct 2026)
 
 - **Why it changed:** the eTenders OCDS feed lists tenderers on only 1,361 of 9,209 awarded processes. In 1,090 of those, the tenderer names do not match the winning supplier, so a bidder count on its own cannot be trusted.
 - **Condition:** fires if exactly one tenderer is recorded, or if the procurement method is single-source, deviation or limited. The evidence records which.
 - **Source:** Fazekas, Toth and King (2016). Single-bidder outcomes and non-open procedures are core inputs to their Corruption Risk Index.
+
+- **Methods that fire:** limited, single-source, sole-source, deviation, restricted and emergency procedures. Transversal, SITA and other-organ-of-state contracts are call-offs from contracts competed elsewhere, so they do not fire.
+- **Result on the full feed:** 297 fires, all from the procurement method. The loader treats eTenders tenderer lists as unpublished, so the single-bidder ground cannot fire on this data.
 
 ### R9: sector mismatch
 
@@ -77,6 +87,16 @@ Scores are risk indicators for human review. They are not findings of wrongdoing
 - **Base rate:** on the eTenders feed, 9.9% of awards with a non-zero value are R100 000 multiples, and 6.4% are R1 000 000 multiples. Officials often capture rounded figures, which is why this rule is low severity.
 - **Source:** none of the three core frameworks define this indicator. It comes from forensic analytics: Nigrini, M.J. (2012) *Benford's Law: Applications for Forensic Accounting, Auditing, and Fraud Detection*. Hoboken, NJ: Wiley.
 
+### R10 and R11: price far from comparable awards
+
+- **Comparables:** awards in the same tender category that closed in the 24 months up to this award's close date. The same contracting process is excluded, and so are values under R1 000.
+- **Measure:** a robust z-score on log10 values, `(x - median) / (1.4826 x MAD)`. R10 fires above +2 and R11 below -2.
+- **Why not the plain mean and SD in the original specification:** values in the feed run from R0 placeholders to a R370 billion capture error. A handful of those values would set the mean and SD on their own. For normally distributed log prices, the robust z-score equals the ordinary one, so the threshold of 2 keeps its meaning.
+- **Not evaluated:** no value, a placeholder value, no close date, a generic category ("Services: General" and similar), fewer than 10 comparables, or comparables with no spread.
+- **Evidence:** comparable count, median, percent above or below the median, the z-score, and the 20 most recent comparables for the chart.
+- **Result on the full feed:** R10 fired 306 times and R11 116 times. 5,511 awards could not be evaluated, mostly because they have no value or a generic category.
+- **Sources:** Transparency International (2014) and World Bank Group (2013): inflated prices, and abnormally low bids recovered through variations.
+
 ## Data reality (eTenders OCDS feed, profiled 12 Oct 2026)
 
 | Measure | Count | Share |
@@ -91,6 +111,7 @@ Scores are risk indicators for human review. They are not findings of wrongdoing
 
 - **Awards carry no award date.** Rules use the tender close date instead.
 - **Supplier IDs are eTenders-internal, not CIPC registration numbers.** Linking a supplier to CIPC needs name matching, which is tracked in issue [#8](https://github.com/Ronan-R-R/Group2-Public-Tender-Irregularity-Detector/issues/8).
+- **Close dates of `0001-01-01`** (a .NET default) appear in the feed. The loader maps them, and any date before 2000, to "not published".
 - **The value field mixes placeholders and errors.** It includes R0, R1 and R370 billion. Pricing rules (R10/R11) need sanity filters and log-scale statistics.
 
 ## References
