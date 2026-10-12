@@ -90,7 +90,7 @@ Scores are risk indicators for human review. They are not findings of wrongdoing
 | Processes with a buyer | 35,308 | 100% |
 
 - **Awards carry no award date.** Rules use the tender close date instead.
-- **Supplier IDs are eTenders-internal, not CIPC registration numbers.** Linking a supplier to CIPC needs name matching, which is tracked in issue #8.
+- **Supplier IDs are eTenders-internal, not CIPC registration numbers.** Linking a supplier to CIPC needs name matching, which is tracked in issue [#8](https://github.com/Ronan-R-R/Group2-Public-Tender-Irregularity-Detector/issues/8).
 - **The value field mixes placeholders and errors.** It includes R0, R1 and R370 billion. Pricing rules (R10/R11) need sanity filters and log-scale statistics.
 
 ## References
