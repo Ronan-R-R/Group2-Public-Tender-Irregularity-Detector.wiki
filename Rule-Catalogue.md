@@ -97,6 +97,24 @@ Scores are risk indicators for human review. They are not findings of wrongdoing
 - **Result on the full feed:** R10 fired 306 times and R11 116 times. 5,511 awards could not be evaluated, mostly because they have no value or a generic category.
 - **Sources:** Transparency International (2014) and World Bank Group (2013): inflated prices, and abnormally low bids recovered through variations.
 
+## Unusual price signal (Isolation Forest)
+
+This is not a rule and adds no points. It is shown next to the risk score (Architecture Decision AD-07).
+
+- **Model:** scikit-learn `IsolationForest` (Liu, Ting and Zhou, 2008), 200 trees and a fixed random seed. It is retrained on every build, so no fitted model is stored or loaded.
+- **Training data:** every award with a value of at least R1 000 and a category. That is 6,313 awards on the full feed.
+- **One model, not one per category.** Most categories have too few priced awards to train on. Category context is carried in the features instead:
+  1. log10 value minus the category's median log10 value;
+  2. log10 value minus the buyer's median log10 value;
+  3. log10 value.
+- **Output:** a percentile, "more unusual than X% of priced awards". Raw Isolation Forest scores mean nothing outside the model that produced them.
+- **Capture errors:** a value at least 100 times away from its category's typical price gets a note asking the reader to check for a capture error first.
+
+**Result on the full feed (15 Oct 2026)**
+- The most unusual awards sit at the extremes: values of R1 000 to R6 000 for professional and building services, and values of R50 billion and more. Many of these are probably capture errors (amounts entered in thousands or in cents) rather than mispriced contracts. That makes the signal useful for data quality as well as for pricing.
+- 18 of the top 1% (63 awards) are over R10 billion.
+- 35 of the top 1% (56%) also fired R10 or R11. The model agrees with the price rules where they overlap, but ranks awards differently, because it also takes the buyer's usual spend into account.
+
 ## Data reality (eTenders OCDS feed, profiled 12 Oct 2026)
 
 | Measure | Count | Share |
