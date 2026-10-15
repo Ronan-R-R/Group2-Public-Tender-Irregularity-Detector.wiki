@@ -1,7 +1,7 @@
 Every project document, where it lives, who owns it and its current state.
 
 - **Wiki pages:** design and requirements documents that the team edits together.
-- **Word files:** documents CTU wants submitted in its templates, such as chapters and trackers. They live in `docs/` in the repo and in the CTU Capstone Project Pack folders.
+- **Word files:** documents CTU wants submitted in its templates, such as chapters and trackers. They stay out of the repository, which is public. Keep them in the CTU Capstone Project Pack folders and share them within the group.
 
 ## Design and requirements (wiki)
 
@@ -23,7 +23,7 @@ Create a missing page with the name in the first column. Then turn its row into 
 | Document | Owner | Tracking |
 |---|---|---|
 | Chapter 1: Introduction | Eugene | [#20](https://github.com/Ronan-R-R/Group2-Public-Tender-Irregularity-Detector/issues/20) |
-| Chapter 2: Literature Review | Ronan | Done; correction in [#17](https://github.com/Ronan-R-R/Group2-Public-Tender-Irregularity-Detector/issues/17) |
+| Chapter 2: Literature Review | Ronan | Done; v2 corrects the OCDS claim ([#17](https://github.com/Ronan-R-R/Group2-Public-Tender-Irregularity-Detector/issues/17)) |
 | Chapter 3: Requirements and Methodology | Michael | [#19](https://github.com/Ronan-R-R/Group2-Public-Tender-Irregularity-Detector/issues/19) |
 | Chapter 4: System Design and Development | Michael | [#28](https://github.com/Ronan-R-R/Group2-Public-Tender-Irregularity-Detector/issues/28) |
 | Chapter 5: Testing, Results and Evaluation | Sebastian | [#30](https://github.com/Ronan-R-R/Group2-Public-Tender-Irregularity-Detector/issues/30) |
