@@ -30,9 +30,9 @@ Scores are risk indicators for human review. They are not findings of wrongdoing
 | R1 | Company registered 30-89 days before tender close | High | Implemented |
 | R2 | Company registered under 30 days before tender close | Critical | Implemented |
 | R3 | Company dormant for over 24 months before winning | Medium | Implemented |
-| R4 | Director on 3+ companies winning from the same buyer in 12 months | High | Planned |
-| R5 | Director overlap between winner and losing bidders | Critical | Planned |
-| R6 | Director matches a PEP list (human review) | Critical | Planned |
+| R4 | Director on 3+ companies winning from the same buyer in 12 months | High | Implemented; needs CIPC data |
+| R5 | Director overlap between winner and losing bidders | Critical | Implemented; needs CIPC data and bid lists |
+| R6 | Director matches a PEP list (human review) | Critical | Implemented; needs CIPC data and PEP screening |
 | R7 | Repeat winner: 5+ awards from the same buyer in 24 months | Medium | Implemented |
 | R8 | Non-competitive award: one recorded bidder, or a single-source, deviation or limited procedure | Medium | Implemented |
 | R9 | Company industry does not match tender category | Medium | Implemented |
@@ -55,6 +55,31 @@ Scores are risk indicators for human review. They are not findings of wrongdoing
 - **No filings on record:** fires if the company is older than 24 months, clears if younger, and is not evaluated if the registration date is unknown.
 - **Sources:** World Bank Group (2013) and Transparency International (2014), shell and dormant entities.
 - **Needs:** CIPC annual return history.
+
+### R4: director concentration
+
+- **Condition:** a director of the winner, in office at close, sits on at least 3 companies (this supplier included) that won awards from the same buyer in the 12 months up to this award's close date.
+- **Timing:** the director must have been in office at each other company when that company's award closed. Directorships with unknown dates count as in office.
+- **Publishing:** public evidence gives the director's pseudonymous ID and the linked company IDs. The name stays in private evidence.
+- **Sources:** World Bank Group (2013) and Transparency International (2014), bidders linked through common directors or owners.
+
+### R5: director overlap with losing bidders
+
+- **Condition:** the winner and a losing bidder on the same tender share a director who was in office at the close date.
+- **Data needed:** a genuine bid list. The eTenders feed doesn't supply one (see R8), so R5 stays not evaluated until another source provides bidders. Losing bidders without a CIPC match are skipped; if none can be checked, the rule is not evaluated.
+- **Sources:** World Bank Group (2013) and Transparency International (2014), common control across competing bidders as a bid-rigging indicator.
+
+### R6: politically exposed person
+
+- **Condition:** a director in office at close matches a PEP list with a match score of at least 0.9.
+- **Review:** the rule always sets `needs_review`. A name match is not proof of identity, and being politically exposed is not wrongdoing.
+- **Publishing:** public evidence is only the number of matched directors. Who matched, the list entry and the score are private.
+- **Screening vs no match:** "PEP screening not run" is reported as not evaluated, never as "no match". Name matching against the list happens at ingestion and isn't built yet. The candidate source is OpenSanctions; check its licence before use.
+- **Sources:** Fazekas and Kocsis (2020), politically connected suppliers. Transparency International (2014), conflicts of interest.
+
+### Not matched to CIPC
+
+All three director rules report "not evaluated" for a supplier that has no CIPC match, because there is no director list to check. A supplier that is matched but has no directors on record is checked, and clears.
 
 ### R7: repeat winner
 
