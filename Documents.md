@@ -7,12 +7,12 @@ Every project document, where it lives, who owns it and its current state.
 
 | Document | Owner | Status | Tracking |
 |---|---|---|---|
-| [[Rule Catalogue\|Rule-Catalogue]] | Ronan | Current; R1-R3, R9 and R12 implemented | [#5](https://github.com/Ronan-R-R/Group2-Public-Tender-Irregularity-Detector/issues/5) |
+| [[Rule Catalogue\|Rule-Catalogue]] | Ronan | Current; all twelve rules and the Isolation Forest implemented | [#5](https://github.com/Ronan-R-R/Group2-Public-Tender-Irregularity-Detector/issues/5) |
 | [[Architecture Decisions\|Architecture-Decisions]] | Ronan | Current | |
 | [[Project Plan\|Project-Plan]] | Eugene | Current | [Board](https://github.com/users/Ronan-R-R/projects/8) |
 | Software Requirements Specification (SRS) | Michael | Not started | [#18](https://github.com/Ronan-R-R/Group2-Public-Tender-Irregularity-Detector/issues/18) |
 | System Architecture and UML | Michael | Not started | [#27](https://github.com/Ronan-R-R/Group2-Public-Tender-Irregularity-Detector/issues/27) |
-| Database Design (ERD) | Michael | Not started; schema lands in [#7](https://github.com/Ronan-R-R/Group2-Public-Tender-Irregularity-Detector/issues/7) | [#27](https://github.com/Ronan-R-R/Group2-Public-Tender-Irregularity-Detector/issues/27) |
+| Database Design (ERD) | Michael | Not started; the schema it documents is in `src/db/schema.sql` ([#7](https://github.com/Ronan-R-R/Group2-Public-Tender-Irregularity-Detector/issues/7)) | [#27](https://github.com/Ronan-R-R/Group2-Public-Tender-Irregularity-Detector/issues/27) |
 | Test Plan and Traceability Matrix | Sebastian | Not started | [#21](https://github.com/Ronan-R-R/Group2-Public-Tender-Irregularity-Detector/issues/21) |
 | JSON Export Contract | Ronan | Implemented in `src/detection/export.py` (layout documented in its docstring) | [#16](https://github.com/Ronan-R-R/Group2-Public-Tender-Irregularity-Detector/issues/16) |
 
