@@ -142,6 +142,8 @@ This is not a rule and adds no points. It is shown next to the risk score (Archi
 
 ## Data reality (eTenders OCDS feed, profiled 12 Oct 2026)
 
+Company and director data for R1-R6 and R9 is covered separately in [[CIPC Data Access|CIPC-Data-Access]].
+
 | Measure | Count | Share |
 |---|---|---|
 | Contracting processes | 35,309 | 100% |
