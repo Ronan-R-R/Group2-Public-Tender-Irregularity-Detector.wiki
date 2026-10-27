@@ -74,7 +74,7 @@ Scores are risk indicators for human review. They are not findings of wrongdoing
 - **Condition:** a director in office at close matches a PEP list with a match score of at least 0.9.
 - **Review:** the rule always sets `needs_review`. A name match is not proof of identity, and being politically exposed is not wrongdoing.
 - **Publishing:** public evidence is only the number of matched directors. Who matched, the list entry and the score are private.
-- **Screening vs no match:** "PEP screening not run" is reported as not evaluated, never as "no match". Name matching against the list happens at ingestion and isn't built yet. The candidate source is OpenSanctions; check its licence before use.
+- **Screening vs no match:** "PEP screening not run" is reported as not evaluated, never as "no match". Name matching against the list happens at ingestion and isn't built yet. The source is OpenSanctions (CC BY-NC 4.0); matching uses name plus birth date and fires only on matches a person has confirmed. See [[CIPC Data Access|CIPC-Data-Access]].
 - **Sources:** Fazekas and Kocsis (2020), politically connected suppliers. Transparency International (2014), conflicts of interest.
 
 ### Not matched to CIPC
