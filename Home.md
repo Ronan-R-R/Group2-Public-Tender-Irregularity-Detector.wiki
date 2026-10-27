@@ -8,6 +8,7 @@ Final submission: **Thursday 29 October 2026**. Code freeze: Tuesday 27 October,
 - [[Documents]]: every document, its owner and status.
 - [[Architecture Decisions|Architecture-Decisions]]: what was decided and why.
 - [[Rule Catalogue|Rule-Catalogue]]: every red-flag rule, its severity, source, data needs and status.
+- [[Evaluation]]: how the rules behave on the full eTenders feed: firing and coverage per rule, scores, and the Isolation Forest check. Source figures for Chapter 5.
 
 ## Architecture in one paragraph
 
