@@ -28,6 +28,20 @@ Scale: the feed has 7,149 unique suppliers. 500 of them won 3 or more awards, an
 | Manual lookups on the CIPC / BizPortal search | No, a one-off | Free, limited by the time available | Yes, for a small sample |
 | [OpenSanctions](https://www.opensanctions.org/countries/za/) (PEPs, for R6) | Yes, daily CSV downloads | Free for non-commercial use. The South African set has 3,036 political office-holders. | Yes, for directors in the CIPC sample (see PEP screening below) |
 
+## Status (28 Oct 2026)
+
+| Step | State |
+|---|---|
+| CSV format and loader, with checks that block ID numbers | Done ([#59](https://github.com/Ronan-R-R/Group2-Public-Tender-Irregularity-Detector/pull/59), [#60](https://github.com/Ronan-R-R/Group2-Public-Tender-Irregularity-Detector/pull/60)) |
+| Import into Supabase, with schema migrations | Done ([#61](https://github.com/Ronan-R-R/Group2-Public-Tender-Irregularity-Detector/pull/61)) |
+| Daily build reads CIPC data from the database | Done ([#62](https://github.com/Ronan-R-R/Group2-Public-Tender-Irregularity-Detector/pull/62)) |
+| Worklist limited to suppliers inside the 12-month director retention | Done ([#62](https://github.com/Ronan-R-R/Group2-Public-Tender-Irregularity-Detector/pull/62)) |
+| Invented sample registry removed | [#65](https://github.com/Ronan-R-R/Group2-Public-Tender-Irregularity-Detector/pull/65) |
+| Hand lookups of the worklist suppliers, then import | In progress |
+| PEP screening (R6) | Future work: designed below, not built |
+
+Once the lookups are imported, the next daily run publishes R1-R4 and R9 results for those suppliers with no further step.
+
 ## Plan
 
 1. **Hand-verified sample.** Look up the top 20 to 30 suppliers by award count on the CIPC search and record registration date, status, industry, annual returns and directors in two CSV files (format in [#24](https://github.com/Ronan-R-R/Group2-Public-Tender-Irregularity-Detector/issues/24)).
